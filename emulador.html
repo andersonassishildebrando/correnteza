@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atari 2600 — Emulador</title>
+  <style>
+    :root { --bg: #04080f; --panel: #0d1622; --ink: #eef5ff; --dim: #9fb2c8; --blue: #2a9ee8; --gold: #ffd24a; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: radial-gradient(ellipse at 70% 80%, #0d2a44 0%, var(--bg) 60%); color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 28px; flex-wrap: wrap; }
+    h1 { margin: 0; font-family: "Arial Black", Impact, sans-serif; font-size: clamp(22px, 3vw, 40px); letter-spacing: 1px; }
+    h1 span { color: var(--blue); }
+    a.back { color: var(--ink); text-decoration: none; border: 1px solid #ffffff33; padding: 10px 18px; border-radius: 10px; white-space: nowrap; }
+    a.back:hover { border-color: var(--gold); color: var(--gold); }
+    main { max-width: 1100px; margin: 0 auto; padding: 0 16px 32px; }
+    #picker { background: var(--panel); border: 1px solid #ffffff1a; border-radius: 18px; padding: 32px; margin-top: 24px; }
+    #drop { display: block; border: 2px dashed #ffffff40; border-radius: 14px; padding: 48px 20px; text-align: center; cursor: pointer; transition: .15s; }
+    #drop.over, #drop:hover { border-color: var(--gold); background: #ffffff08; }
+    #drop strong { display: block; font-size: 22px; margin-bottom: 8px; }
+    p { color: var(--dim); line-height: 1.5; }
+    .btn { background: var(--blue); color: #fff; border: 0; padding: 12px 22px; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .btn.ghost { background: transparent; border: 1px solid #ffffff40; }
+    #saved { display: none; margin-top: 20px; gap: 12px; align-items: center; flex-wrap: wrap; }
+    #msg { min-height: 1.5em; color: var(--gold); }
+    #wrap { display: none; margin-top: 16px; }
+    #game { width: 100%; aspect-ratio: 4 / 3; max-height: calc(100vh - 140px); margin: 0 auto; background: #000; border-radius: 12px; overflow: hidden; }
+    kbd { background: #ffffff18; border: 1px solid #ffffff30; border-radius: 5px; padding: 1px 6px; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ATARI 2600 <span>·</span> ORIGINAL 1982</h1>
+    <a class="back" href="./">← Voltar para Correnteza</a>
+  </header>
+  <main>
+    <section id="picker">
+      <p>Este emulador roda um cartucho de Atari 2600 direto no navegador. <b>Nenhuma ROM é distribuída por este site:</b>
+        carregue o dump do seu próprio cartucho (<code>.a26</code> / <code>.bin</code>). Ele fica guardado só neste navegador, para você não precisar escolher de novo.</p>
+      <label id="drop">
+        <strong>Arraste a ROM aqui ou clique para escolher</strong>
+        <span>Arquivo .a26, .bin ou .zip</span>
+        <input id="file" type="file" accept=".a26,.bin,.rom,.zip" hidden />
+      </label>
+      <div id="saved">
+        <button class="btn" id="play">▶ Jogar com a ROM salva</button>
+        <span id="savedName"></span>
+        <button class="btn ghost" id="forget">Esquecer ROM</button>
+      </div>
+      <p id="msg"></p>
+      <p>As setas movem o joystick. O botão de tiro e as chaves <i>Select</i>/<i>Reset</i> do console podem ser vistos e trocados no ícone de controle da barra inferior do emulador.
+        Controles USB são reconhecidos automaticamente.</p>
+    </section>
+    <section id="wrap"><div id="game"></div></section>
+  </main>
+  <script type="module" src="/src/emu.ts"></script>
+</body>
+</html>
